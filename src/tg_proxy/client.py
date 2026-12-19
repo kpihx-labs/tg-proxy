@@ -286,7 +286,7 @@ class TgClient:
         Examples:
             - List all bots:
                 `tg-proxy do bot-list`
-                → [{"id":8557838158,"username":"kpihx_s25_bot","first_name":"S25","bot_info_version":1,"photo":false}]
+                → [{"id":9212684019,"username":"kpihx_phone_bot","first_name":"Phone","bot_info_version":1,"photo":true}]
             - List with table format:
                 `tg-proxy do bot-list -f table`
                 → (table output)
@@ -325,14 +325,14 @@ class TgClient:
 
         Examples:
             - Get info for one bot:
-                `tg-proxy do bot-info '{"bots":["@kpihx_s25_bot"]}'`
-                → [{"id":8557838158,"username":"kpihx_s25_bot","first_name":"S25","photo":false,"bot_info_version":1}]
+                `tg-proxy do bot-info '{"bots":["@kpihx_phone_bot"]}'`
+                → [{"id":9212684019,"username":"kpihx_phone_bot","first_name":"Phone","photo":true,"bot_info_version":1}]
             - Get info for multiple bots:
-                `tg-proxy do bot-info '{"bots":["@s25","@ubuntu","@pve"]}'`
-                → [{"id":8557838158,...},{"id":8948919586,...}]
+                `tg-proxy do bot-info '{"bots":["@phone","@ubuntu","@pve"]}'`
+                → [{"id":9212684019,...},{"id":8948919586,...}]
             - Get info from a file payload:
                 `tg-proxy do bot-info ./bots.json`
-                → [{"id":8557838158,"username":"kpihx_s25_bot","first_name":"S25","photo":false,"bot_info_version":1}]
+                → [{"id":9212684019,"username":"kpihx_phone_bot","first_name":"Phone","photo":true,"bot_info_version":1}]
         """
         c = await self._telethon()
         result = await c(functions.bots.GetAdminedBotsRequest())
@@ -408,8 +408,8 @@ class TgClient:
             - Download multiple:
                 `tg-proxy do bot-photo '{"bots":["@bot1","@bot2"],"out":"/tmp/photos"}'`
             - Bot has no photo:
-                `tg-proxy do bot-photo '{"bots":["@kpihx_s25_bot"]}'`
-                → [{"username":"kpihx_s25_bot","downloaded":false,"error":"No profile photo"}]
+                `tg-proxy do bot-photo '{"bots":["@kpihx_phone_bot"]}'`
+                → [{"username":"kpihx_phone_bot","downloaded":false,"error":"No profile photo"}]
         """
         c = await self._telethon()
         out = Path(payload.out)
@@ -467,11 +467,11 @@ class TgClient:
 
         Examples:
             - Get token for a single bot:
-                `tg-proxy do bot-token '{"bots":["@kpihx_s25_bot"]}'`
-                → {"appended_to":"~/.config/tg-proxy/.env","bots":[{"username":"kpihx_s25_bot","key":"KPIHX_S25_BOT"}]}
+                `tg-proxy do bot-token '{"bots":["@kpihx_phone_bot"]}'`
+                → {"appended_to":"~/.config/tg-proxy/.env","bots":[{"username":"kpihx_phone_bot","key":"KPIHX_PHONE_BOT_TOKEN"}]}
             - Get tokens for multiple bots:
-                `tg-proxy do bot-token '{"bots":["@s25","@ubuntu","@pve"]}'`
-                → {"appended_to":"~/.config/tg-proxy/.env","bots":[{"username":"kpihx_s25_bot","key":"S25"},{"username":"k_ubuntu_bot","key":"UBUNTU"}]}
+                `tg-proxy do bot-token '{"bots":["@phone","@ubuntu","@pve"]}'`
+                → {"appended_to":"~/.config/tg-proxy/.env","bots":[{"username":"kpihx_phone_bot","key":"PHONE"},{"username":"k_ubuntu_bot","key":"UBUNTU"}]}
             - Get token from a file payload:
                 `tg-proxy do bot-token ./bots_to_tokenize.json`
                 → {"appended_to":"~/.config/tg-proxy/.env","bots":[{"username":"bot1","key":"BOT1"}]}
@@ -719,7 +719,7 @@ class TgClient:
 
         Examples:
             - Send a simple message:
-                `tg-proxy do bot-send '{"bot":"@kpihx_s25_bot","message":"Hello!"}'`
+                `tg-proxy do bot-send '{"bot":"@kpihx_phone_bot","message":"Hello!"}'`
                 → {"message_id":42}
             - Send HTML-formatted message:
                 `tg-proxy do bot-send '{"bot":"@ubuntu","message":"<b>Report</b> ready"}'`
@@ -757,7 +757,7 @@ class TgClient:
 
         Examples:
             - Send a single file with caption:
-                `tg-proxy do bot-send-file '{"bot":"@s25","message":"Here","files":["/tmp/doc.pdf"]}'`
+                `tg-proxy do bot-send-file '{"bot":"@phone","message":"Here","files":["/tmp/doc.pdf"]}'`
                 → {"message_id":42,"files_sent":1}
             - Send multiple files:
                 `tg-proxy do bot-send-file '{"bot":"@ubuntu","message":"Reports","files":["/tmp/a.pdf","/tmp/b.pdf"]}'`

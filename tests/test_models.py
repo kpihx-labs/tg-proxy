@@ -46,8 +46,8 @@ class TestBotInfoPayload:
 
 class TestBotTokenPayload:
     def test_single(self):
-        p = BotTokenPayload(bots=["@s25"])
-        assert p.bots == ["@s25"]
+        p = BotTokenPayload(bots=["@phone"])
+        assert p.bots == ["@phone"]
 
     def test_multiple(self):
         p = BotTokenPayload(bots=["@a", "@b", "@c"])
