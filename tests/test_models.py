@@ -119,14 +119,14 @@ class TestChatReadPayload:
 
 class TestChatSendPayload:
     def test_valid(self):
-        p = ChatSendPayload(to="@KpihX", message="Hello")
-        assert p.to == "@KpihX"
+        p = ChatSendPayload(to="@alice", message="Hello")
+        assert p.to == "@alice"
         assert p.message == "Hello"
 
 
 class TestChatSendFilePayload:
     def test_valid(self):
-        p = ChatSendFilePayload(to="@KpihX", message="Files", files=["/a.pdf"])
+        p = ChatSendFilePayload(to="@alice", message="Files", files=["/a.pdf"])
         assert len(p.files) == 1
 
 

@@ -202,7 +202,7 @@ def admin_setup():
     """Authenticate and create ~/.config/tg-proxy/.env — HITL web form."""
     api_id = typer.prompt("TG_API_ID")
     api_hash = typer.prompt("TG_API_HASH", hide_input=True)
-    phone = typer.prompt("Phone (e.g. +336XXXXXXXX)")
+    phone = typer.prompt("Phone (e.g. +1XXXXXXXXXX)")
 
     async def _run():
         return await _do_admin_setup(api_id, api_hash, phone)

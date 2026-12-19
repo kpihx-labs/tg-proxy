@@ -119,7 +119,7 @@ Found while `tg-proxy` was being read as the ADN reference for the new `tick-pro
 - **BF_NOTE** — mandatory note in ALL BotFather methods, ALL output paths (success, error, exception)
 - **bot-delete fix:** `"Yes, delete it"` → `"Yes, I am totally sure."` — BotFather requires exact text
 - **BotFather rate limit** — detected and handled gracefully ("too many attempts")
-- **`/setuserpic` flow proven** — Phone bot got Ubuntu's profile photo via BotFather conversation
+- **`/setuserpic` flow proven** — Android bot got Ubuntu's profile photo via BotFather conversation
 
 #### Folder management patterns
 - `_title_str()` helper for `TextWithEntities` conversion

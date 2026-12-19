@@ -192,7 +192,7 @@ class TgClient:
         Parameters:
             - api_id (str): Telegram API ID from my.telegram.org.
             - api_hash (str): Telegram API hash.
-            - phone (str): Phone number with country code (e.g., +336XXXXXXXX).
+            - phone (str): Phone number with country code (e.g., +1XXXXXXXXXX).
 
         Examples:
             - Run setup (interactive — credentials entered via web form):
@@ -201,7 +201,7 @@ class TgClient:
                    "data":{"id":1234567890,"username":"YourUser","first_name":"YourName"}}
             - Setup with a different phone:
                 `tg-proxy admin setup`
-                (enter +336XXXXXXXX in the phone prompt)
+                (enter +1XXXXXXXXXX in the phone prompt)
             - Setup from environment variables (non-interactive):
                 `export TG_API_ID=12345 && export TG_API_HASH=abc && tg-proxy admin setup`
         """
@@ -251,7 +251,7 @@ class TgClient:
         Examples:
             - Show your identity:
                 `tg-proxy admin status`
-                → {"id":1234567890,"username":"YourUser","first_name":"YourName","phone":"+336XXXXXXXX","premium":false}
+                → {"id":1234567890,"username":"YourUser","first_name":"YourName","phone":"+1XXXXXXXXXX","premium":false}
             - Pipe through jq for specific fields:
                 `tg-proxy admin status | jq '.data.username'`
                 → (filtered via jq)
@@ -286,7 +286,7 @@ class TgClient:
         Examples:
             - List all bots:
                 `tg-proxy do bot-list`
-                → [{"id":9212684019,"username":"kpihx_phone_bot","first_name":"Phone","bot_info_version":1,"photo":true}]
+                → [{"id":9212684019,"username":"demo_bot","first_name":"Demo","bot_info_version":1,"photo":true}]
             - List with table format:
                 `tg-proxy do bot-list -f table`
                 → (table output)
@@ -325,14 +325,14 @@ class TgClient:
 
         Examples:
             - Get info for one bot:
-                `tg-proxy do bot-info '{"bots":["@kpihx_phone_bot"]}'`
-                → [{"id":9212684019,"username":"kpihx_phone_bot","first_name":"Phone","photo":true,"bot_info_version":1}]
+                `tg-proxy do bot-info '{"bots":["@demo_bot"]}'`
+                → [{"id":9212684019,"username":"demo_bot","first_name":"Demo","photo":true,"bot_info_version":1}]
             - Get info for multiple bots:
                 `tg-proxy do bot-info '{"bots":["@phone","@ubuntu","@pve"]}'`
                 → [{"id":9212684019,...},{"id":8948919586,...}]
             - Get info from a file payload:
                 `tg-proxy do bot-info ./bots.json`
-                → [{"id":9212684019,"username":"kpihx_phone_bot","first_name":"Phone","photo":true,"bot_info_version":1}]
+                → [{"id":9212684019,"username":"demo_bot","first_name":"Demo","photo":true,"bot_info_version":1}]
         """
         c = await self._telethon()
         result = await c(functions.bots.GetAdminedBotsRequest())
@@ -403,13 +403,13 @@ class TgClient:
 
         Examples:
             - Download a single bot photo:
-                `tg-proxy do bot-photo '{"bots":["@k_ubuntu_bot"]}'`
-                → [{"username":"k_ubuntu_bot","downloaded":true,"path":"/tmp/tg-bot-photos/k_ubuntu_bot.jpg"}]
+                `tg-proxy do bot-photo '{"bots":["@capture_bot"]}'`
+                → [{"username":"capture_bot","downloaded":true,"path":"/tmp/tg-bot-photos/capture_bot.jpg"}]
             - Download multiple:
                 `tg-proxy do bot-photo '{"bots":["@bot1","@bot2"],"out":"/tmp/photos"}'`
             - Bot has no photo:
-                `tg-proxy do bot-photo '{"bots":["@kpihx_phone_bot"]}'`
-                → [{"username":"kpihx_phone_bot","downloaded":false,"error":"No profile photo"}]
+                `tg-proxy do bot-photo '{"bots":["@demo_bot"]}'`
+                → [{"username":"demo_bot","downloaded":false,"error":"No profile photo"}]
         """
         c = await self._telethon()
         out = Path(payload.out)
@@ -467,11 +467,11 @@ class TgClient:
 
         Examples:
             - Get token for a single bot:
-                `tg-proxy do bot-token '{"bots":["@kpihx_phone_bot"]}'`
-                → {"appended_to":"~/.config/tg-proxy/.env","bots":[{"username":"kpihx_phone_bot","key":"KPIHX_PHONE_BOT_TOKEN"}]}
+                `tg-proxy do bot-token '{"bots":["@demo_bot"]}'`
+                → {"appended_to":"~/.config/tg-proxy/.env","bots":[{"username":"demo_bot","key":"DEMO_BOT_KEY"}]}
             - Get tokens for multiple bots:
                 `tg-proxy do bot-token '{"bots":["@phone","@ubuntu","@pve"]}'`
-                → {"appended_to":"~/.config/tg-proxy/.env","bots":[{"username":"kpihx_phone_bot","key":"PHONE"},{"username":"k_ubuntu_bot","key":"UBUNTU"}]}
+                → {"appended_to":"~/.config/tg-proxy/.env","bots":[{"username":"demo_bot","key":"PHONE"},{"username":"capture_bot","key":"UBUNTU"}]}
             - Get token from a file payload:
                 `tg-proxy do bot-token ./bots_to_tokenize.json`
                 → {"appended_to":"~/.config/tg-proxy/.env","bots":[{"username":"bot1","key":"BOT1"}]}
@@ -673,14 +673,14 @@ class TgClient:
 
         Examples:
             - Delete a single bot:
-                `tg-proxy do bot-delete '{"bots":["@kpihx_old_bot"]}'`
-                → {"deleted":["kpihx_old_bot"]}
+                `tg-proxy do bot-delete '{"bots":["@old_bot"]}'`
+                → {"deleted":["old_bot"]}
             - Delete multiple bots:
                 `tg-proxy do bot-delete '{"bots":["@dead_bot1","@dead_bot2"]}'`
                 → {"deleted":["dead_bot1","dead_bot2"]}
             - Delete from a file payload:
                 `tg-proxy do bot-delete ./bots_to_delete.json`
-                → {"deleted":["kpihx_old_bot"]}
+                → {"deleted":["old_bot"]}
         """
         c = await self._telethon()
         deleted = []
@@ -719,7 +719,7 @@ class TgClient:
 
         Examples:
             - Send a simple message:
-                `tg-proxy do bot-send '{"bot":"@kpihx_phone_bot","message":"Hello!"}'`
+                `tg-proxy do bot-send '{"bot":"@demo_bot","message":"Hello!"}'`
                 → {"message_id":42}
             - Send HTML-formatted message:
                 `tg-proxy do bot-send '{"bot":"@ubuntu","message":"<b>Report</b> ready"}'`
@@ -1113,7 +1113,7 @@ class TgClient:
         Examples:
             - List all folders:
                 `tg-proxy do folder-list`
-                → [{"id":1,"title":"KpihX-Labs","chats":["Ivann","BotFather"],"icon":"💻"}]
+                → [{"id":1,"title":"Work","chats":["Alice","BotFather"],"icon":"💻"}]
         """
         c = await self._telethon()
         filters_resp = await c(functions.messages.GetDialogFiltersRequest())
@@ -1397,7 +1397,7 @@ class TgClient:
 
         Examples:
             - Read recent inbox messages:
-                `tg-proxy do updates '{"bot":"@kpihx_general_capture_bot","limit":5}'`
+                `tg-proxy do updates '{"bot":"@capture_bot","limit":5}'`
                 → [{"update_id":100,"message_id":5,"date":1728000000,"from":"User","text":"Hello"}]
             - Read with table output:
                 `tg-proxy do updates '{"bot":"@ubuntu","limit":10}' -f table`
@@ -1444,7 +1444,7 @@ class TgClient:
 
         Examples:
             - Get webhook info:
-                `tg-proxy do webhook-get '{"bot":"@kpihx_general_capture_bot"}'`
+                `tg-proxy do webhook-get '{"bot":"@capture_bot"}'`
                 → {"url":"https://example.com/webhook","pending":0,"max_connections":40,"last_error":""}
             - Save webhook info to file:
                 `tg-proxy do webhook-get '{"bot":"@ubuntu"}' -o /tmp/webhook.json`
@@ -1479,11 +1479,11 @@ class TgClient:
 
         Examples:
             - Set webhook for an MCP bot:
-                `tg-proxy do webhook-set '{"bot":"@kpihx_general_capture_bot","url":"https://n8n.kpihx-labs.com/webhook"}'`
-                → {"url":"https://n8n.kpihx-labs.com/webhook","configured":true}
+                `tg-proxy do webhook-set '{"bot":"@capture_bot","url":"https://n8n.example.com/webhook"}'`
+                → {"url":"https://n8n.example.com/webhook","configured":true}
             - Set webhook from a file payload:
                 `tg-proxy do webhook-set ./webhook_config.json`
-                → {"url":"https://n8n.kpihx-labs.com/webhook","configured":true}
+                → {"url":"https://n8n.example.com/webhook","configured":true}
             - Save result to file:
                 `tg-proxy do webhook-set '{"bot":"@bot","url":"..."}' -o /tmp/result.json`
                 → {"url":"...","configured":true}
@@ -1513,7 +1513,7 @@ class TgClient:
 
         Examples:
             - Simple webhook deletion:
-                `tg-proxy do webhook-del '{"bot":"@kpihx_general_capture_bot"}'`
+                `tg-proxy do webhook-del '{"bot":"@capture_bot"}'`
                 → {"detail":"Webhook deleted","ok":true}
             - Delete and drop pending updates:
                 `tg-proxy do webhook-del '{"bot":"@old_bot","drop_pending":true}'`

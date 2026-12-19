@@ -63,7 +63,7 @@ tg-proxy do <action> [payload|file]  # RPC actions (JSON default, table via --fo
 - **`bot-token`** retrieves and stores tokens in `.env`
 - **BF_NOTE** in ALL BotFather methods (success AND error paths)
 - Rate limit detection with graceful error handling
-- `/setuserpic` flow proven (Phone bot got Ubuntu's photo via BotFather)
+- `/setuserpic` flow proven (Android bot got Ubuntu's photo via BotFather)
 - 13/13 bot tokens now in `.env`
 
 ## Protocol Categories & `do raw` Equivalent
