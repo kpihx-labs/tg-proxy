@@ -7,6 +7,7 @@ Reads ~/.config/tg-proxy/.env and validates TG_API_ID and TG_API_HASH.
 import os
 import shutil
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 
 from .exceptions import TgProxyError
@@ -16,6 +17,53 @@ ENV_PATH = CONFIG_DIR / ".env"
 SESSION_PATH = CONFIG_DIR / "user.session"
 DIR_PERMISSIONS = 0o700
 FILE_PERMISSIONS = 0o600
+
+ENV_HITL_BACKEND = "HITL_BACKEND"
+ENV_HITL_URL = "HITL_URL"
+ENV_HITL_TOKEN = "HITL_TOKEN"
+ENV_HITL_SIGNING_SECRET = "HITL_SIGNING_SECRET"
+ENV_HITL_TIMEOUT = "HITL_TIMEOUT"
+DEFAULT_HITL_BACKEND = "local-web"
+DEFAULT_HITL_TIMEOUT = 300.0  # matches legacy HITL_TIMEOUT = 300
+
+
+@dataclass(frozen=True)
+class HitlConfig:
+    """Resolved HITL backend settings."""
+
+    backend: str = DEFAULT_HITL_BACKEND
+    url: str = ""
+    token: str = ""
+    signing_secret: str = ""
+    timeout: float | None = DEFAULT_HITL_TIMEOUT
+
+
+def hitl_config() -> HitlConfig:
+    """Read HITL backend settings from the environment (including .env).
+
+    Raises:
+        TgProxyError: When HITL_BACKEND is neither local-web nor external.
+    """
+    load_env()
+    backend = os.environ.get(ENV_HITL_BACKEND, DEFAULT_HITL_BACKEND).strip().lower()
+    if backend not in ("local-web", "external"):
+        raise TgProxyError(
+            f"Unknown HITL_BACKEND={backend!r} (expected 'local-web' or 'external')."
+        )
+    raw_timeout = os.environ.get(ENV_HITL_TIMEOUT)
+    timeout: float | None = DEFAULT_HITL_TIMEOUT
+    if raw_timeout is not None and raw_timeout.strip():
+        try:
+            timeout = float(raw_timeout)
+        except ValueError:
+            timeout = DEFAULT_HITL_TIMEOUT
+    return HitlConfig(
+        backend=backend,
+        url=os.environ.get(ENV_HITL_URL, ""),
+        token=os.environ.get(ENV_HITL_TOKEN, ""),
+        signing_secret=os.environ.get(ENV_HITL_SIGNING_SECRET, ""),
+        timeout=timeout,
+    )
 
 
 def _mask(value: str) -> str:
