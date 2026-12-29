@@ -399,12 +399,12 @@ class TgClient:
 
         Parameters:
             - bots (list[str]): @usernames or IDs.
-            - out (str): Output directory (default: /tmp/tg-bot-photos).
+            - out (str): Output directory (default: /var/tmp/tg-bot-photos).
 
         Examples:
             - Download a single bot photo:
                 `tg-proxy do bot-photo '{"bots":["@capture_bot"]}'`
-                → [{"username":"capture_bot","downloaded":true,"path":"/tmp/tg-bot-photos/capture_bot.jpg"}]
+                → [{"username":"capture_bot","downloaded":true,"path":"/var/tmp/tg-bot-photos/capture_bot.jpg"}]
             - Download multiple:
                 `tg-proxy do bot-photo '{"bots":["@bot1","@bot2"],"out":"/tmp/photos"}'`
             - Bot has no photo:
@@ -997,7 +997,7 @@ class TgClient:
         Parameters:
             - chat (str | int): Chat ID, @username, or phone number.
             - message_ids (list[int]): Message IDs to download media from.
-            - out (str): Local output directory path (default: /tmp/tg-proxy-downloads).
+            - out (str): Local output directory path (default: /var/tmp/tg-proxy-downloads).
 
         Examples:
             - Download a single media:
@@ -1008,7 +1008,7 @@ class TgClient:
                 → {"downloaded":[{"message_id":42,"name":"a.jpg","path":"/tmp/a.jpg","size":100},{"message_id":43,"name":"b.jpg"}]}
             - Download from a file payload:
                 `tg-proxy do chat-download ./download.json`
-                → {"downloaded":[{"message_id":42,"name":"photo.jpg","path":"/tmp/tg-proxy-downloads/photo.jpg","size":12345}]}
+                → {"downloaded":[{"message_id":42,"name":"photo.jpg","path":"/var/tmp/tg-proxy-downloads/photo.jpg","size":12345}]}
         """
         c = await self._telethon()
         entity = await c.get_input_entity(payload.chat)

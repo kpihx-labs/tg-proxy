@@ -322,7 +322,7 @@ For MTProto calls with typed parameters, the `raw` command accepts an optional `
 
 The type_hints are resolved via a double-try pattern: first tried as a value-arg constructor (`InputPrivacyKeyStatusTimestamp(key=...)`), then as a no-arg marker type (`InputPrivacyKeyStatusTimestamp()`). This handles both parameterized TLObjects and flag/enum types.
 
-Autosave: every `do raw` execution autosaves to `/tmp/tg-proxy-autosave/{action}_{timestamp}.json`.
+Autosave: every `do raw` execution autosaves to `/var/tmp/tg-proxy-autosave/{action}_{timestamp}.json`.
 
 ### 2. Bot HTTP API
 

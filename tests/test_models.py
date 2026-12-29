@@ -132,7 +132,7 @@ class TestChatSendFilePayload:
 
 class TestChatDownloadPayload:
     def test_valid(self):
-        p = ChatDownloadPayload(chat="@chat", message_ids=[42, 43], out="/tmp/")
+        p = ChatDownloadPayload(chat="@chat", message_ids=[42, 43], out="/var/tmp/")
         assert p.message_ids == [42, 43]
 
 

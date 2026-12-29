@@ -49,7 +49,7 @@ tg-proxy do <action> [payload|file]  # RPC actions (JSON default, table via --fo
 | `webhook-del` | Delete webhook | ❌ | — |
 | **`raw`** | **Generic Telegram gateway (mtproto/botapi/bf)** | ✅ | **`type_hints`** ✅ |
 
-**`raw`** — execute ANY Telegram API call via one of three protocols (`"mtproto"`, `"botapi"`, `"bf"`). Supports `type_hints` to map string params to Telethon TLObject types for typed MTProto calls. Every execution autosaves to `/tmp/tg-proxy-autosave/{action}_{timestamp}.json`.
+**`raw`** — execute ANY Telegram API call via one of three protocols (`"mtproto"`, `"botapi"`, `"bf"`). Supports `type_hints` to map string params to Telethon TLObject types for typed MTProto calls. Every execution autosaves to `/var/tmp/tg-proxy-autosave/{action}_{timestamp}.json`.
 
 ### Enriched features
 

@@ -75,7 +75,7 @@ class ChatSendFilePayload(BaseModel):
 class ChatDownloadPayload(BaseModel):
     chat: str | int = Field(..., description="Chat ID, @username, or phone")
     message_ids: list[int] = Field(..., description="Message IDs to download from")
-    out: str = Field("/tmp/tg-proxy-downloads", description="Output directory")
+    out: str = Field("/var/tmp/tg-proxy-downloads", description="Output directory")
 
 
 class ChatDeletePayload(BaseModel):
@@ -120,7 +120,7 @@ class BotPhotoPayload(BaseModel):
         ..., description="List of @usernames or IDs to download photos from"
     )
     out: str = Field(
-        "/tmp/tg-bot-photos", description="Output directory for downloaded photos"
+        "/var/tmp/tg-bot-photos", description="Output directory for downloaded photos"
     )
 
 
