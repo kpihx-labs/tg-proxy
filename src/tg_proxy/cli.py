@@ -790,7 +790,8 @@ def do_chat_delete_messages(
 @app_do.command("bot-photo", help=get_full_help(TgClient.bot_photo))
 def do_bot_photo(
     payload: str = typer.Argument(
-        ..., help='JSON: {"bots":["@bot1","@bot2"],"out":"/var/tmp/photos"} or file path.'
+        ...,
+        help='JSON: {"bots":["@bot1","@bot2"],"out":"/var/tmp/photos"} or file path.',
     ),
     output_file: str | None = OUTPUT_FILE_OPT,
     fmt: str = FORMAT_OPT,
