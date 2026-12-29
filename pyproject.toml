@@ -1,6 +1,7 @@
 [project]
 name = "tg-proxy"
-version = "1.2.1"
+version = "1.2.2"
+license = "BUSL-1.1"
 description = "Telegram administrative proxy — RPC CLI for bot and user management"
 requires-python = ">=3.12"
 dependencies = [
@@ -22,6 +23,7 @@ build-backend = "uv_build"
 dev = [
     "pytest>=9.0.2",
     "pytest-asyncio>=0.23.5",
+    "pytest-timeout>=2.4.0",
 ]
 
 [tool.pyright]
